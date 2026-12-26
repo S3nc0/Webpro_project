@@ -60,6 +60,14 @@ app.put("/api/:name/:id", (req, res) => {
   res.json(row);
 });
 
+app.delete("/api/:name/:id", (req, res) => {
+  const row = findRow(req.params);
+  if (!row) return res.status(404).json({ message: "データが見つかりません" });
+  const list = rows[req.params.name];
+  list.splice(list.indexOf(row), 1);
+  res.json(row);
+});
+
 function sendPage(res) {
   res.sendFile(__dirname + "/my-website/index.html");
 }
