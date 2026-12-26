@@ -185,6 +185,7 @@ function showDelete(name, row) {
     system.data.splice(system.data.indexOf(row), 1);
     go(`/${name}`);
   });
+  addButton(main, "キャンセル", () => go(`/${name}/${row.id}`));
 }
 
 function showTop() {
