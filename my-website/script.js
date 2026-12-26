@@ -105,8 +105,15 @@ function compareText(a, b) {
   return String(format(a)).localeCompare(String(format(b)), "ja");
 }
 
-function compareRows(field, a, b) {
+function compareRows(system, field, a, b) {
+  if (field.key === "tier" && a.tier === b.tier) {
+    const division = system.fields.find((field) => field.key === "division");
+    return compareRows(system, division, a, b) || a.lp - b.lp;
+  }
   if (field.number) return a[field.key] - b[field.key];
+  if (field.options && !field.multi) {
+    return field.options.indexOf(a[field.key]) - field.options.indexOf(b[field.key]);
+  }
   return compareText(a[field.key], b[field.key]);
 }
 
@@ -124,7 +131,7 @@ function selectRows(system, rows, params) {
   const sortField = system.fields.find((field) => field.key === params.get("sort"));
   if (sortField) {
     const direction = params.get("order") === "desc" ? -1 : 1;
-    result.sort((a, b) => compareRows(sortField, a, b) * direction);
+    result.sort((a, b) => compareRows(system, sortField, a, b) * direction);
   }
   return result;
 }
