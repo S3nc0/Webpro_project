@@ -148,6 +148,7 @@ function showForm(name) {
     } else {
       input = add(label, "input");
       input.type = field.number ? "number" : "text";
+      input.required = true;
       if (field.number) input.min = "0";
     }
     input.name = field.key;
