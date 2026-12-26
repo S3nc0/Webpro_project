@@ -1,30 +1,47 @@
 "use strict";
 
 const express = require("express");
-const data = require("./data");
+const { rows, fields } = require("./data");
 const app = express();
 
 app.use("/public", express.static(__dirname + "/my-website"));
 app.use(express.json());
 
 function findRow(params) {
-  return data[params.name].find((row) => row.id === Number(params.id));
+  return rows[params.name].find((row) => row.id === Number(params.id));
+}
+
+function readValues(name, body) {
+  const values = {};
+  for (const key in fields[name]) {
+    const value = body[key];
+    if (fields[name][key] === "number") {
+      if (!Number.isInteger(value) || value < 0) return null;
+      values[key] = value;
+    } else {
+      if (typeof value !== "string" || value.trim() === "") return null;
+      values[key] = value.trim();
+    }
+  }
+  return values;
 }
 
 app.param("name", (req, res, next, name) => {
-  if (!Object.hasOwn(data, name)) return next("route");
+  if (!Object.hasOwn(rows, name)) return next("route");
   next();
 });
 
 app.get("/api/:name", (req, res) => {
-  res.json(data[req.params.name]);
+  res.json(rows[req.params.name]);
 });
 
 app.post("/api/:name", (req, res) => {
-  const rows = data[req.params.name];
-  const id = Math.max(0, ...rows.map((row) => row.id)) + 1;
-  const row = { id: id, ...req.body };
-  rows.push(row);
+  const values = readValues(req.params.name, req.body);
+  if (!values) return res.status(400).json({ message: "入力内容に誤りがあります" });
+  const list = rows[req.params.name];
+  const id = Math.max(0, ...list.map((row) => row.id)) + 1;
+  const row = { id: id, ...values };
+  list.push(row);
   res.status(201).json(row);
 });
 

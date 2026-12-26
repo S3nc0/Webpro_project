@@ -27,4 +27,10 @@ const players = [
   { id: 6, name: "まっちゃ", tier: "ゴールド", division: "II", lp: 67 },
 ];
 
-module.exports = { items, characters, players };
+const fields = {
+  items: { name: "text", type: "text", stats: "text", price: "number", sell: "number" },
+  characters: { name: "text", title: "text", role: "text", hp: "number", attack: "number" },
+  players: { name: "text", tier: "text", division: "text", lp: "number" },
+};
+
+module.exports = { rows: { items, characters, players }, fields };
