@@ -43,6 +43,14 @@ function showList(name) {
   for (const field of listFields) {
     add(headRow, "th", field.label);
   }
+
+  const tbody = add(table, "tbody");
+  for (const row of system.data) {
+    const tr = add(tbody, "tr");
+    for (const field of listFields) {
+      add(tr, "td", row[field.key]);
+    }
+  }
 }
 
 function show() {
