@@ -165,9 +165,14 @@ function showForm(name, row) {
       const value = form.elements[field.key].value;
       values[field.key] = field.number ? Number(value) : value;
     }
-    const id = Math.max(0, ...system.data.map((r) => r.id)) + 1;
-    system.data.push({ id: id, ...values });
-    go(`/${name}`);
+    if (row) {
+      Object.assign(row, values);
+      go(`/${name}/${row.id}`);
+    } else {
+      const id = Math.max(0, ...system.data.map((r) => r.id)) + 1;
+      system.data.push({ id: id, ...values });
+      go(`/${name}`);
+    }
   });
 }
 
