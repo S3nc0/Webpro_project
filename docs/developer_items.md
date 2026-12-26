@@ -1,6 +1,6 @@
 # アイテム一覧 開発者向け仕様書
 
-<!-- 下書き：自分の言葉に直し，【要確認】の箇所を確かめてから，この行と印を消すこと -->
+<!-- 下書き：自分の言葉に直してから，この行を消すこと -->
 
 ## 概要
 
@@ -242,18 +242,36 @@ stateDiagram-v2
 
 ## 使用した技術
 
+### 授業で説明された技術
+
 技術 | 使った場所 | 使った理由
 -|-|-
 Express | `app.js` | URLとHTTPメソッドごとに処理を分けて書けるため
-`express.json()` | `app.js` | ブラウザから送られたJSONを`req.body`で受け取るため
-`app.param` | `app.js` | URLの`:name`が3つの一覧のどれかであることを，1か所で確認するため
+REST API | `app.js` | データの操作を，URLとHTTPメソッドの組み合わせで統一して表すため
 `fetch` | `script.js` | HTMLのフォームでは送れないPUTとDELETEを使うため
-`URLSearchParams` | `script.js` | 検索や並び替えの条件をURLから読み取り，書き換えるため
-`history.replaceState` | `script.js` | ページを読み込み直さずに，チェックしたデータをURLに残すため
 
-【要確認：授業で説明していないものはどれか．レポートには，その概要と採用した理由を書く】
+### 授業で説明されていない技術
 
-画面に文字を表示するときは`textContent`を使う．入力された文字がHTMLとして実行されることを防ぐためである．
+技術 | 使った場所 | 概要 | 使った理由
+-|-|-|-
+`express.json()` | `app.js` | 送られたJSONを読み取り，`req.body`に入れる | 数値や配列を，型を保ったまま受け取るため．授業で使った`express.urlencoded`では，数値も文字列になる
+`app.param` | `app.js` | URLの`:name`などの値を，それぞれの処理の前に確認する | `:name`が3つの一覧のどれかであることを，1か所で確認するため
+`URLSearchParams` | `script.js` | URLの`?`より後ろを読み取り，書き換える | 検索や並び替えの条件をURLに残すため
+`history.replaceState` | `script.js` | 履歴を増やさずに，表示中のURLを書き換える | チェックしたデータをURLに残すため．授業で使った`pushState`では，チェックするたびに履歴が増える
+`FormData` | `script.js` | フォームに入力された内容をまとめて取り出す | 複数のチェックを配列で受け取るため（種類と役割の入力で使う）
+
+このほかに，次の機能を補助的に使っている．
+
+機能 | 使った場所 | 内容
+-|-|-
+`res.sendFile` | `app.js` | HTMLファイルをそのまま返す
+`Object.assign` | `app.js` | 更新するときに，データの内容をまとめて書き換える
+`Object.hasOwn` | `app.js`，`script.js` | 指定した名前の一覧があるかを調べる
+`JSON.stringify` | `script.js` | 送るデータをJSONの文字列にする
+`.catch` | `script.js` | 通信や処理に失敗したときに，エラーを表示する
+`localeCompare` | `script.js` | 日本語の文字列の順番を比べる
+`scrollIntoView` | `script.js` | エラーが見える位置まで画面を動かす
+`textContent` | `script.js` | 画面に文字を表示する．入力された文字がHTMLとして実行されることを防ぐ
 
 ## 分かっている問題
 
