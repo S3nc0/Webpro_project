@@ -64,6 +64,16 @@ function go(url) {
   location.href = url;
 }
 
+function makeUrl(changes) {
+  const params = new URLSearchParams(location.search);
+  for (const key in changes) {
+    if (changes[key] === "") params.delete(key);
+    else params.set(key, changes[key]);
+  }
+  const query = params.toString();
+  return location.pathname + (query ? "?" + query : "");
+}
+
 function request(method, url, body) {
   const params = {
     method: method,
@@ -91,11 +101,39 @@ function showError(error) {
   p.textContent = "エラー：" + error.message;
 }
 
+function selectRows(system, rows, params) {
+  const word = (params.get("q") || "").trim().toLowerCase();
+  const textFields = system.fields.filter((field) => !field.number);
+  const result = rows.filter((row) => {
+    return textFields.some((field) => String(format(row[field.key])).toLowerCase().includes(word));
+  });
+  return result;
+}
+
+function showSearch(params) {
+  const form = add(main, "form");
+  const input = add(add(form, "label", "検索："), "input");
+  input.type = "search";
+  input.value = params.get("q") || "";
+  add(form, "button", "検索");
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    go(makeUrl({ q: input.value.trim(), page: "" }));
+  });
+}
+
 function showList(name, rows) {
   const system = systems[name];
+  const params = new URLSearchParams(location.search);
+  const selected = selectRows(system, rows, params);
   add(main, "h2", system.label + "一覧");
   addButton(main, "追加", () => go(`/${name}/create`));
-  add(main, "p", `全 ${rows.length} 件`);
+  showSearch(params);
+  add(main, "p", `全 ${rows.length} 件中 ${selected.length} 件`);
+  if (selected.length === 0) {
+    add(main, "p", "条件に合うデータがありません．");
+    return;
+  }
 
   const table = add(main, "table");
   table.border = "1";
@@ -107,7 +145,7 @@ function showList(name, rows) {
   }
 
   const tbody = add(table, "tbody");
-  for (const row of rows) {
+  for (const row of selected) {
     const tr = add(tbody, "tr");
     for (const field of listFields) {
       if (field.key === "name") {
