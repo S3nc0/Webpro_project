@@ -84,7 +84,7 @@ app.get("/:name", (req, res) => {
   sendPage(res);
 });
 
-app.get("/:name/create", (req, res) => {
+app.get(["/:name/create", "/:name/compare"], (req, res) => {
   sendPage(res);
 });
 
