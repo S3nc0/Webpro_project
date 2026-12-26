@@ -226,12 +226,12 @@ function show() {
 
   const isAction = second === "edit" || second === "delete";
   const id = Number(isAction ? third : second);
-  const row = systems[name].data.find((r) => r.id === id);
-  if (!row) return go(`/${name}`);
-
-  if (second === "edit") return showForm(name, row);
-  if (second === "delete") return showDelete(name, row);
-  showDetail(name, row);
+  request("GET", `/api/${name}/${id}`)
+    .then((row) => {
+      if (second === "edit") return showForm(name, row);
+      if (second === "delete") return showDelete(name, row);
+      showDetail(name, row);
+    });
 }
 
 show();
