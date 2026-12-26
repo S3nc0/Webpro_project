@@ -78,3 +78,30 @@ sequenceDiagram
 - データはサーバの変数に記録しているため，サーバを終了すると追加・編集・削除した内容は失われる．
 
 項目ごとの型は，`data.js`の`fields`にも書いてある．サーバはこれを使って入力内容を確認する．
+
+## HTTPメソッドとリソース名一覧
+
+URLは，画面を表示するページと，データを操作するREST APIに分ける．`:id`にはデータの`id`が入る．
+
+### 画面を表示するページ
+
+画面 | メソッド | リソース名
+-|-|-
+一覧表示 | GET | `/items`
+追加画面 | GET | `/items/create`
+比較表示 | GET | `/items/compare?ids=1,2`
+詳細表示 | GET | `/items/:id`
+編集画面 | GET | `/items/edit/:id`
+削除確認画面 | GET | `/items/delete/:id`
+
+### REST API
+
+処理 | メソッド | リソース名 | 成功 | 失敗
+-|-|-|-|-
+一覧の取得 | GET | `/api/items` | 200 | -
+詳細の取得 | GET | `/api/items/:id` | 200 | 404
+登録 | POST | `/api/items` | 201 | 400
+更新 | PUT | `/api/items/:id` | 200 | 400，404
+削除 | DELETE | `/api/items/:id` | 200 | 404
+
+400は入力内容の誤り，404は指定した`id`のデータがないことを表す．
