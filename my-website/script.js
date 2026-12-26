@@ -46,6 +46,16 @@ const systems = {
       { key: "role", label: "役割" },
     ],
   },
+  players: {
+    label: "プレイヤー",
+    data: players,
+    fields: [
+      { key: "name", label: "名前" },
+      { key: "tier", label: "ティア" },
+      { key: "division", label: "ディビジョン" },
+      { key: "lp", label: "LP" },
+    ],
+  },
 };
 
 const main = document.querySelector("#main");
