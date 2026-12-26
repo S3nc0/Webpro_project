@@ -156,7 +156,7 @@ function showForm(name, row) {
   }
 
   add(form, "button", row ? "更新" : "登録");
-  addButton(form, "キャンセル", () => go(`/${name}`));
+  addButton(form, "キャンセル", () => go(row ? `/${name}/${row.id}` : `/${name}`));
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
