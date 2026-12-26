@@ -9,6 +9,15 @@ const items = [
   { id: 6, name: "ラバドン デスキャップ", type: "魔力", stats: "魔力 130", price: 3500, sell: 2450 },
 ];
 
+const characters = [
+  { id: 1, name: "アーリ", title: "九尾の狐", role: "メイジ", hp: 590, attack: 53 },
+  { id: 2, name: "ガレン", title: "デマーシアの勇士", role: "ファイター", hp: 690, attack: 69 },
+  { id: 3, name: "ジンクス", title: "暴走パンクガール", role: "マークスマン", hp: 610, attack: 59 },
+  { id: 4, name: "ゼド", title: "影の頭領", role: "アサシン", hp: 654, attack: 63 },
+  { id: 5, name: "レオナ", title: "暁光の戦士", role: "タンク", hp: 646, attack: 60 },
+  { id: 6, name: "ソラカ", title: "星の子", role: "サポート", hp: 605, attack: 50 },
+];
+
 const systems = {
   items: {
     label: "アイテム",
