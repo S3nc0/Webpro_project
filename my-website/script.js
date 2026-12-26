@@ -5,7 +5,7 @@ const systems = {
     label: "アイテム",
     fields: [
       { key: "name", label: "名前", inList: true },
-      { key: "type", label: "種類", inList: true, options: ["攻撃力", "魔力", "体力", "物理防御", "魔法防御", "ブーツ", "消費アイテム"] },
+      { key: "type", label: "種類", inList: true, multi: true, options: ["攻撃力", "魔力", "体力", "物理防御", "魔法防御", "ブーツ", "消費アイテム"] },
       { key: "stats", label: "性能", inList: true },
       { key: "price", label: "価格 (G)", inList: true, number: true },
       { key: "sell", label: "売値 (G)", inList: true, number: true },
@@ -18,7 +18,7 @@ const systems = {
     fields: [
       { key: "name", label: "名前", inList: true },
       { key: "title", label: "称号", inList: true },
-      { key: "role", label: "役割", inList: true, options: ["ファイター", "タンク", "メイジ", "アサシン", "マークスマン", "サポート"] },
+      { key: "role", label: "役割", inList: true, multi: true, options: ["ファイター", "タンク", "メイジ", "アサシン", "マークスマン", "サポート"] },
       { key: "hp", label: "体力", inList: true, number: true },
       { key: "attack", label: "攻撃力", inList: true, number: true },
     ],
@@ -41,6 +41,10 @@ function add(parent, tagName, text = "") {
   element.textContent = text;
   parent.appendChild(element);
   return element;
+}
+
+function format(value) {
+  return Array.isArray(value) ? value.join("，") : value;
 }
 
 function addLink(parent, text, url) {
@@ -109,7 +113,7 @@ function showList(name, rows) {
       if (field.key === "name") {
         addLink(add(tr, "td"), row.name, `/${name}/${row.id}`);
       } else {
-        add(tr, "td", row[field.key]);
+        add(tr, "td", format(row[field.key]));
       }
     }
   }
@@ -124,7 +128,7 @@ function showDetail(name, row) {
   for (const field of system.fields) {
     const tr = add(table, "tr");
     add(tr, "th", field.label);
-    add(tr, "td", row[field.key]);
+    add(tr, "td", format(row[field.key]));
   }
 
   const p = add(main, "p");
@@ -133,12 +137,30 @@ function showDetail(name, row) {
   addButton(p, "削除", () => go(`/${name}/delete/${row.id}`));
 }
 
+function addCheckboxes(form, field, checked) {
+  const fieldset = add(form, "fieldset");
+  add(fieldset, "legend", field.label + "（2つ以上選べます）");
+  for (const option of field.options) {
+    const label = add(fieldset, "label");
+    const input = add(label, "input");
+    input.type = "checkbox";
+    input.name = field.key;
+    input.value = option;
+    input.checked = checked.includes(option);
+    label.append(option);
+  }
+}
+
 function showForm(name, row) {
   const system = systems[name];
   add(main, "h2", row ? `${row.name}を編集` : `${system.label}を追加`);
 
   const form = add(main, "form");
   for (const field of system.fields) {
+    if (field.multi) {
+      addCheckboxes(form, field, row ? row[field.key] : []);
+      continue;
+    }
     const label = add(add(form, "p"), "label", field.label + "：");
     let input;
     if (field.options) {
@@ -163,6 +185,14 @@ function showForm(name, row) {
     event.preventDefault();
     const values = {};
     for (const field of system.fields) {
+      if (field.multi) {
+        values[field.key] = new FormData(form).getAll(field.key);
+        if (values[field.key].length === 0) {
+          showError(new Error(`${field.label}を1つ以上選んでください`));
+          return;
+        }
+        continue;
+      }
       const value = form.elements[field.key].value;
       values[field.key] = field.number ? Number(value) : value;
     }

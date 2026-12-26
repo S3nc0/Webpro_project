@@ -18,6 +18,10 @@ function readValues(name, body) {
     if (fields[name][key] === "number") {
       if (!Number.isInteger(value) || value < 0) return null;
       values[key] = value;
+    } else if (fields[name][key] === "list") {
+      if (!Array.isArray(value) || value.length === 0) return null;
+      if (value.some((text) => typeof text !== "string" || text === "")) return null;
+      values[key] = value;
     } else {
       if (typeof value !== "string" || value.trim() === "") return null;
       values[key] = value.trim();
