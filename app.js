@@ -6,6 +6,10 @@ const app = express();
 
 app.use("/public", express.static(__dirname + "/my-website"));
 
+function findRow(params) {
+  return data[params.name].find((row) => row.id === Number(params.id));
+}
+
 app.param("name", (req, res, next, name) => {
   if (!Object.hasOwn(data, name)) return next("route");
   next();
@@ -13,6 +17,12 @@ app.param("name", (req, res, next, name) => {
 
 app.get("/api/:name", (req, res) => {
   res.json(data[req.params.name]);
+});
+
+app.get("/api/:name/:id", (req, res) => {
+  const row = findRow(req.params);
+  if (!row) return res.status(404).json({ message: "データが見つかりません" });
+  res.json(row);
 });
 
 function sendPage(res) {
