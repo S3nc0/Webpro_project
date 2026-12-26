@@ -76,6 +76,11 @@ function makeUrl(changes) {
   return location.pathname + (query ? "?" + query : "");
 }
 
+function readIds() {
+  const ids = new URLSearchParams(location.search).get("ids");
+  return ids ? ids.split(",").map(Number) : [];
+}
+
 function request(method, url, body) {
   const params = {
     method: method,
@@ -212,6 +217,25 @@ function showList(name, rows) {
   if (lastPage > 1) showPages(page, lastPage);
 }
 
+function showCompare(name, rows) {
+  const system = systems[name];
+  const ids = readIds();
+  const selected = rows.filter((row) => ids.includes(row.id));
+  if (selected.length < 2 || selected.length > 4) return go(`/${name}`);
+  add(main, "h2", system.label + "の比較");
+
+  const table = add(main, "table");
+  table.border = "1";
+  for (const field of system.fields) {
+    const tr = add(table, "tr");
+    add(tr, "th", field.label);
+    for (const row of selected) {
+      add(tr, "td", format(row[field.key]));
+    }
+  }
+  addButton(add(main, "p"), "一覧に戻る", () => go(`/${name}`));
+}
+
 function showDetail(name, row) {
   const system = systems[name];
   add(main, "h2", row.name);
@@ -332,6 +356,12 @@ function show() {
     return;
   }
   if (second === "create") return showForm(name);
+  if (second === "compare") {
+    request("GET", `/api/${name}`)
+      .then((rows) => showCompare(name, rows))
+      .catch(showError);
+    return;
+  }
 
   const isAction = second === "edit" || second === "delete";
   const id = Number(isAction ? third : second);
