@@ -77,6 +77,13 @@ function addLink(parent, text, url) {
   return a;
 }
 
+function addButton(parent, text, onClick) {
+  const button = add(parent, "button", text);
+  button.type = "button";
+  button.addEventListener("click", onClick);
+  return button;
+}
+
 function go(url) {
   location.hash = url;
 }
@@ -119,6 +126,9 @@ function showDetail(name, row) {
     add(tr, "th", field.label);
     add(tr, "td", row[field.key]);
   }
+
+  const p = add(main, "p");
+  addButton(p, "一覧に戻る", () => go(`/${name}`));
 }
 
 function showTop() {
