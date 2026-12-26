@@ -67,6 +67,12 @@ function add(parent, tagName, text = "") {
   return element;
 }
 
+function addLink(parent, text, url) {
+  const a = add(parent, "a", text);
+  a.href = url;
+  return a;
+}
+
 function showList(name) {
   const system = systems[name];
   add(main, "h2", system.label + "一覧");
@@ -90,11 +96,19 @@ function showList(name) {
   }
 }
 
+function showTop() {
+  add(main, "p", "見たいデータを選んでください．");
+  const ul = add(main, "ul");
+  for (const name in systems) {
+    addLink(add(ul, "li"), systems[name].label + "一覧", `#/${name}`);
+  }
+}
+
 function show() {
   main.textContent = "";
   const [, name, second] = location.hash.split("/");
 
-  if (!Object.hasOwn(systems, name || "")) return;
+  if (!Object.hasOwn(systems, name || "")) return showTop();
   showList(name);
 }
 
