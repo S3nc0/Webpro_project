@@ -29,3 +29,16 @@ function add(parent, tagName, text = "") {
   parent.appendChild(element);
   return element;
 }
+
+function showList(name) {
+  const system = systems[name];
+  add(main, "h2", system.label + "一覧");
+  add(main, "p", `全 ${system.data.length} 件`);
+}
+
+function show() {
+  main.textContent = "";
+  showList("items");
+}
+
+show();
