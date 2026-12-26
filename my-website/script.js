@@ -46,6 +46,8 @@ const systems = {
       { key: "name", label: "名前", inList: true },
       { key: "title", label: "称号", inList: true },
       { key: "role", label: "役割", inList: true },
+      { key: "hp", label: "体力", inList: false },
+      { key: "attack", label: "攻撃力", inList: false },
     ],
   },
   players: {
