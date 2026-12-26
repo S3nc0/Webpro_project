@@ -85,7 +85,7 @@ function addButton(parent, text, onClick) {
 }
 
 function go(url) {
-  location.hash = url;
+  location.href = url;
 }
 
 function showList(name) {
@@ -108,7 +108,7 @@ function showList(name) {
     const tr = add(tbody, "tr");
     for (const field of listFields) {
       if (field.key === "name") {
-        addLink(add(tr, "td"), row.name, `#/${name}/${row.id}`);
+        addLink(add(tr, "td"), row.name, `/${name}/${row.id}`);
       } else {
         add(tr, "td", row[field.key]);
       }
@@ -193,13 +193,13 @@ function showTop() {
   add(main, "p", "見たいデータを選んでください．");
   const ul = add(main, "ul");
   for (const name in systems) {
-    addLink(add(ul, "li"), systems[name].label + "一覧", `#/${name}`);
+    addLink(add(ul, "li"), systems[name].label + "一覧", `/${name}`);
   }
 }
 
 function show() {
   main.textContent = "";
-  const [, name, second, third] = location.hash.split("/");
+  const [, name, second, third] = location.pathname.split("/");
 
   if (!Object.hasOwn(systems, name || "")) return showTop();
   if (!second) return showList(name);
@@ -215,5 +215,4 @@ function show() {
   showDetail(name, row);
 }
 
-window.addEventListener("hashchange", show);
 show();
