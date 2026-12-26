@@ -84,6 +84,11 @@ app.get("/:name/create", (req, res) => {
   sendPage(res);
 });
 
+app.get(["/:name/:id", "/:name/edit/:id", "/:name/delete/:id"], (req, res) => {
+  if (!findRow(req.params)) return res.redirect(`/${req.params.name}`);
+  sendPage(res);
+});
+
 app.use((req, res) => {
   res.status(404).send("ページが見つかりません");
 });
