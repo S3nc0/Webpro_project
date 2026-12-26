@@ -33,7 +33,7 @@ const systems = {
     data: items,
     fields: [
       { key: "name", label: "名前", inList: true },
-      { key: "type", label: "種類", inList: true },
+      { key: "type", label: "種類", inList: true, options: ["攻撃力", "魔力", "体力", "物理防御", "魔法防御", "ブーツ", "消費アイテム"] },
       { key: "stats", label: "性能", inList: false },
       { key: "price", label: "価格 (G)", inList: true, number: true },
       { key: "sell", label: "売値 (G)", inList: false, number: true },
@@ -45,7 +45,7 @@ const systems = {
     fields: [
       { key: "name", label: "名前", inList: true },
       { key: "title", label: "称号", inList: true },
-      { key: "role", label: "役割", inList: true },
+      { key: "role", label: "役割", inList: true, options: ["ファイター", "タンク", "メイジ", "アサシン", "マークスマン", "サポート"] },
       { key: "hp", label: "体力", inList: false, number: true },
       { key: "attack", label: "攻撃力", inList: false, number: true },
     ],
@@ -55,8 +55,8 @@ const systems = {
     data: players,
     fields: [
       { key: "name", label: "名前", inList: true },
-      { key: "tier", label: "ティア", inList: true },
-      { key: "division", label: "ディビジョン", inList: true },
+      { key: "tier", label: "ティア", inList: true, options: ["アイアン", "ブロンズ", "シルバー", "ゴールド", "プラチナ", "エメラルド", "ダイヤモンド", "マスター", "グランドマスター", "チャレンジャー"] },
+      { key: "division", label: "ディビジョン", inList: true, options: ["IV", "III", "II", "I", "なし"] },
       { key: "lp", label: "LP", inList: true, number: true },
     ],
   },
@@ -139,9 +139,17 @@ function showForm(name) {
   const form = add(main, "form");
   for (const field of system.fields) {
     const label = add(add(form, "p"), "label", field.label + "：");
-    const input = add(label, "input");
-    input.type = field.number ? "number" : "text";
-    if (field.number) input.min = "0";
+    let input;
+    if (field.options) {
+      input = add(label, "select");
+      for (const option of field.options) {
+        add(input, "option", option);
+      }
+    } else {
+      input = add(label, "input");
+      input.type = field.number ? "number" : "text";
+      if (field.number) input.min = "0";
+    }
     input.name = field.key;
   }
 
