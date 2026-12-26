@@ -181,6 +181,10 @@ function showDelete(name, row) {
   const system = systems[name];
   add(main, "h2", `${row.name}を削除しますか？`);
   add(main, "p", "一度消したデータは，元に戻せません．");
+  addButton(main, "削除する", () => {
+    system.data.splice(system.data.indexOf(row), 1);
+    go(`/${name}`);
+  });
 }
 
 function showTop() {
