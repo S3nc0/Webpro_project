@@ -5,6 +5,7 @@ const data = require("./data");
 const app = express();
 
 app.use("/public", express.static(__dirname + "/my-website"));
+app.use(express.json());
 
 function findRow(params) {
   return data[params.name].find((row) => row.id === Number(params.id));
@@ -17,6 +18,14 @@ app.param("name", (req, res, next, name) => {
 
 app.get("/api/:name", (req, res) => {
   res.json(data[req.params.name]);
+});
+
+app.post("/api/:name", (req, res) => {
+  const rows = data[req.params.name];
+  const id = Math.max(0, ...rows.map((row) => row.id)) + 1;
+  const row = { id: id, ...req.body };
+  rows.push(row);
+  res.status(201).json(row);
 });
 
 app.get("/api/:name/:id", (req, res) => {
