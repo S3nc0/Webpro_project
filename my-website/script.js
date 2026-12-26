@@ -32,28 +32,28 @@ const systems = {
     label: "アイテム",
     data: items,
     fields: [
-      { key: "name", label: "名前" },
-      { key: "type", label: "種類" },
-      { key: "price", label: "価格 (G)" },
+      { key: "name", label: "名前", inList: true },
+      { key: "type", label: "種類", inList: true },
+      { key: "price", label: "価格 (G)", inList: true },
     ],
   },
   characters: {
     label: "キャラクター",
     data: characters,
     fields: [
-      { key: "name", label: "名前" },
-      { key: "title", label: "称号" },
-      { key: "role", label: "役割" },
+      { key: "name", label: "名前", inList: true },
+      { key: "title", label: "称号", inList: true },
+      { key: "role", label: "役割", inList: true },
     ],
   },
   players: {
     label: "プレイヤー",
     data: players,
     fields: [
-      { key: "name", label: "名前" },
-      { key: "tier", label: "ティア" },
-      { key: "division", label: "ディビジョン" },
-      { key: "lp", label: "LP" },
+      { key: "name", label: "名前", inList: true },
+      { key: "tier", label: "ティア", inList: true },
+      { key: "division", label: "ディビジョン", inList: true },
+      { key: "lp", label: "LP", inList: true },
     ],
   },
 };
@@ -80,7 +80,7 @@ function showList(name) {
 
   const table = add(main, "table");
   table.border = "1";
-  const listFields = system.fields;
+  const listFields = system.fields.filter((field) => field.inList);
 
   const headRow = add(add(table, "thead"), "tr");
   for (const field of listFields) {
