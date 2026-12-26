@@ -51,6 +51,15 @@ app.get("/api/:name/:id", (req, res) => {
   res.json(row);
 });
 
+app.put("/api/:name/:id", (req, res) => {
+  const row = findRow(req.params);
+  if (!row) return res.status(404).json({ message: "データが見つかりません" });
+  const values = readValues(req.params.name, req.body);
+  if (!values) return res.status(400).json({ message: "入力内容に誤りがあります" });
+  Object.assign(row, values);
+  res.json(row);
+});
+
 function sendPage(res) {
   res.sendFile(__dirname + "/my-website/index.html");
 }
