@@ -155,6 +155,7 @@ function showForm(name) {
   }
 
   add(form, "button", "登録");
+  addButton(form, "キャンセル", () => go(`/${name}`));
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
