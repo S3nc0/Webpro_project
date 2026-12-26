@@ -49,6 +49,16 @@ const players = [
   { id: 4, name: "ねむねむ", tier: "ダイヤモンド", division: "I", lp: 74 },
   { id: 5, name: "ぽてと", tier: "エメラルド", division: "II", lp: 56 },
   { id: 6, name: "まっちゃ", tier: "ゴールド", division: "II", lp: 67 },
+  { id: 7, name: "みかん箱", tier: "チャレンジャー", division: "なし", lp: 1015 },
+  { id: 8, name: "もちもち", tier: "マスター", division: "なし", lp: 85 },
+  { id: 9, name: "こはる", tier: "ダイヤモンド", division: "III", lp: 20 },
+  { id: 10, name: "かぐら", tier: "エメラルド", division: "IV", lp: 8 },
+  { id: 11, name: "ゆきだるま", tier: "プラチナ", division: "I", lp: 91 },
+  { id: 12, name: "おにぎり", tier: "プラチナ", division: "III", lp: 43 },
+  { id: 13, name: "しろくま", tier: "ゴールド", division: "IV", lp: 12 },
+  { id: 14, name: "ラムネ", tier: "シルバー", division: "I", lp: 38 },
+  { id: 15, name: "だいふく", tier: "ブロンズ", division: "II", lp: 50 },
+  { id: 16, name: "ころっけ", tier: "アイアン", division: "III", lp: 29 },
 ];
 
 const fields = {
