@@ -88,6 +88,21 @@ function go(url) {
   location.href = url;
 }
 
+function request(method, url, body) {
+  const params = {
+    method: method,
+    headers: { "Content-Type": "application/json" },
+  };
+  if (body) params.body = JSON.stringify(body);
+  return fetch(url, params)
+    .then((response) => {
+      return response.json().then((result) => {
+        if (!response.ok) throw new Error(result.message);
+        return result;
+      });
+    });
+}
+
 function showList(name) {
   const system = systems[name];
   add(main, "h2", system.label + "一覧");
