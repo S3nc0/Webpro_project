@@ -91,6 +91,7 @@ function go(url) {
 function showList(name) {
   const system = systems[name];
   add(main, "h2", system.label + "一覧");
+  addButton(main, "追加", () => go(`/${name}/create`));
   add(main, "p", `全 ${system.data.length} 件`);
 
   const table = add(main, "table");
