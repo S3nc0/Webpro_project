@@ -28,6 +28,15 @@ const systems = {
       { key: "price", label: "価格 (G)" },
     ],
   },
+  characters: {
+    label: "キャラクター",
+    data: characters,
+    fields: [
+      { key: "name", label: "名前" },
+      { key: "title", label: "称号" },
+      { key: "role", label: "役割" },
+    ],
+  },
 };
 
 const main = document.querySelector("#main");
