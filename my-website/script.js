@@ -18,6 +18,15 @@ const characters = [
   { id: 6, name: "ソラカ", title: "星の子", role: "サポート", hp: 605, attack: 50 },
 ];
 
+const players = [
+  { id: 1, name: "さくら餅", tier: "チャレンジャー", division: "なし", lp: 1240 },
+  { id: 2, name: "ゆずポン", tier: "グランドマスター", division: "なし", lp: 720 },
+  { id: 3, name: "たこ焼き職人", tier: "マスター", division: "なし", lp: 310 },
+  { id: 4, name: "ねむねむ", tier: "ダイヤモンド", division: "I", lp: 74 },
+  { id: 5, name: "ぽてと", tier: "エメラルド", division: "II", lp: 56 },
+  { id: 6, name: "まっちゃ", tier: "ゴールド", division: "II", lp: 67 },
+];
+
 const systems = {
   items: {
     label: "アイテム",
