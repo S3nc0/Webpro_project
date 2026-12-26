@@ -198,6 +198,15 @@ function showList(name, rows) {
     return;
   }
 
+  addButton(main, "比較する", () => {
+    const ids = readIds();
+    if (ids.length < 2 || ids.length > 4) {
+      showError(new Error("比較するデータを2〜4件選んでください"));
+      return;
+    }
+    go(`/${name}/compare?ids=${ids.join(",")}`);
+  });
+
   const lastPage = Math.ceil(selected.length / PAGE_SIZE);
   const page = Math.min(Math.max(parseInt(params.get("page")) || 1, 1), lastPage);
   const pageRows = selected.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
