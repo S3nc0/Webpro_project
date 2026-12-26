@@ -77,6 +77,10 @@ function addLink(parent, text, url) {
   return a;
 }
 
+function go(url) {
+  location.hash = url;
+}
+
 function showList(name) {
   const system = systems[name];
   add(main, "h2", system.label + "一覧");
@@ -134,7 +138,7 @@ function show() {
 
   const id = Number(second);
   const row = systems[name].data.find((r) => r.id === id);
-  if (!row) return;
+  if (!row) return go(`/${name}`);
 
   showDetail(name, row);
 }
