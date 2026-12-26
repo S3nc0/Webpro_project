@@ -35,8 +35,8 @@ const systems = {
       { key: "name", label: "名前", inList: true },
       { key: "type", label: "種類", inList: true },
       { key: "stats", label: "性能", inList: false },
-      { key: "price", label: "価格 (G)", inList: true },
-      { key: "sell", label: "売値 (G)", inList: false },
+      { key: "price", label: "価格 (G)", inList: true, number: true },
+      { key: "sell", label: "売値 (G)", inList: false, number: true },
     ],
   },
   characters: {
@@ -46,8 +46,8 @@ const systems = {
       { key: "name", label: "名前", inList: true },
       { key: "title", label: "称号", inList: true },
       { key: "role", label: "役割", inList: true },
-      { key: "hp", label: "体力", inList: false },
-      { key: "attack", label: "攻撃力", inList: false },
+      { key: "hp", label: "体力", inList: false, number: true },
+      { key: "attack", label: "攻撃力", inList: false, number: true },
     ],
   },
   players: {
@@ -57,7 +57,7 @@ const systems = {
       { key: "name", label: "名前", inList: true },
       { key: "tier", label: "ティア", inList: true },
       { key: "division", label: "ディビジョン", inList: true },
-      { key: "lp", label: "LP", inList: true },
+      { key: "lp", label: "LP", inList: true, number: true },
     ],
   },
 };
@@ -140,7 +140,8 @@ function showForm(name) {
   for (const field of system.fields) {
     const label = add(add(form, "p"), "label", field.label + "：");
     const input = add(label, "input");
-    input.type = "text";
+    input.type = field.number ? "number" : "text";
+    if (field.number) input.min = "0";
     input.name = field.key;
   }
 
