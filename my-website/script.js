@@ -177,6 +177,12 @@ function showForm(name, row) {
   });
 }
 
+function showDelete(name, row) {
+  const system = systems[name];
+  add(main, "h2", `${row.name}を削除しますか？`);
+  add(main, "p", "一度消したデータは，元に戻せません．");
+}
+
 function showTop() {
   add(main, "p", "見たいデータを選んでください．");
   const ul = add(main, "ul");
@@ -199,6 +205,7 @@ function show() {
   if (!row) return go(`/${name}`);
 
   if (second === "edit") return showForm(name, row);
+  if (second === "delete") return showDelete(name, row);
   showDetail(name, row);
 }
 
