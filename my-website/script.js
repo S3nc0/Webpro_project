@@ -100,6 +100,19 @@ function showList(name) {
   }
 }
 
+function showDetail(name, row) {
+  const system = systems[name];
+  add(main, "h2", row.name);
+
+  const table = add(main, "table");
+  table.border = "1";
+  for (const field of system.fields) {
+    const tr = add(table, "tr");
+    add(tr, "th", field.label);
+    add(tr, "td", row[field.key]);
+  }
+}
+
 function showTop() {
   add(main, "p", "見たいデータを選んでください．");
   const ul = add(main, "ul");
@@ -113,7 +126,13 @@ function show() {
   const [, name, second] = location.hash.split("/");
 
   if (!Object.hasOwn(systems, name || "")) return showTop();
-  showList(name);
+  if (!second) return showList(name);
+
+  const id = Number(second);
+  const row = systems[name].data.find((r) => r.id === id);
+  if (!row) return;
+
+  showDetail(name, row);
 }
 
 window.addEventListener("hashchange", show);
