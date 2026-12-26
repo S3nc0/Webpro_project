@@ -1,36 +1,8 @@
 "use strict";
 
-const items = [
-  { id: 1, name: "ロング ソード", type: "攻撃力", stats: "攻撃力 10", price: 350, sell: 245 },
-  { id: 2, name: "ブーツ", type: "ブーツ", stats: "移動速度 25", price: 300, sell: 210 },
-  { id: 3, name: "体力ポーション", type: "消費アイテム", stats: "体力を15秒間で120回復", price: 50, sell: 20 },
-  { id: 4, name: "ヌルマジック マント", type: "魔法防御", stats: "魔法防御 20", price: 400, sell: 280 },
-  { id: 5, name: "インフィニティ エッジ", type: "攻撃力", stats: "攻撃力 75，クリティカル率 25%，クリティカルダメージ 30%", price: 3500, sell: 2450 },
-  { id: 6, name: "ラバドン デスキャップ", type: "魔力", stats: "魔力 130", price: 3500, sell: 2450 },
-];
-
-const characters = [
-  { id: 1, name: "アーリ", title: "九尾の狐", role: "メイジ", hp: 590, attack: 53 },
-  { id: 2, name: "ガレン", title: "デマーシアの勇士", role: "ファイター", hp: 690, attack: 69 },
-  { id: 3, name: "ジンクス", title: "暴走パンクガール", role: "マークスマン", hp: 610, attack: 59 },
-  { id: 4, name: "ゼド", title: "影の頭領", role: "アサシン", hp: 654, attack: 63 },
-  { id: 5, name: "レオナ", title: "暁光の戦士", role: "タンク", hp: 646, attack: 60 },
-  { id: 6, name: "ソラカ", title: "星の子", role: "サポート", hp: 605, attack: 50 },
-];
-
-const players = [
-  { id: 1, name: "さくら餅", tier: "チャレンジャー", division: "なし", lp: 1240 },
-  { id: 2, name: "ゆずポン", tier: "グランドマスター", division: "なし", lp: 720 },
-  { id: 3, name: "たこ焼き職人", tier: "マスター", division: "なし", lp: 310 },
-  { id: 4, name: "ねむねむ", tier: "ダイヤモンド", division: "I", lp: 74 },
-  { id: 5, name: "ぽてと", tier: "エメラルド", division: "II", lp: 56 },
-  { id: 6, name: "まっちゃ", tier: "ゴールド", division: "II", lp: 67 },
-];
-
 const systems = {
   items: {
     label: "アイテム",
-    data: items,
     fields: [
       { key: "name", label: "名前", inList: true },
       { key: "type", label: "種類", inList: true, options: ["攻撃力", "魔力", "体力", "物理防御", "魔法防御", "ブーツ", "消費アイテム"] },
@@ -41,7 +13,6 @@ const systems = {
   },
   characters: {
     label: "キャラクター",
-    data: characters,
     fields: [
       { key: "name", label: "名前", inList: true },
       { key: "title", label: "称号", inList: true },
@@ -52,7 +23,6 @@ const systems = {
   },
   players: {
     label: "プレイヤー",
-    data: players,
     fields: [
       { key: "name", label: "名前", inList: true },
       { key: "tier", label: "ティア", inList: true, options: ["アイアン", "ブロンズ", "シルバー", "ゴールド", "プラチナ", "エメラルド", "ダイヤモンド", "マスター", "グランドマスター", "チャレンジャー"] },
