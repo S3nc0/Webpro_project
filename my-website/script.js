@@ -9,6 +9,8 @@ const systems = {
       { key: "stats", label: "性能", inList: false },
       { key: "price", label: "価格 (G)", inList: true, number: true },
       { key: "sell", label: "売値 (G)", inList: false, number: true },
+      { key: "desc", label: "説明", inList: false },
+      { key: "source", label: "素材", inList: false },
     ],
   },
   characters: {

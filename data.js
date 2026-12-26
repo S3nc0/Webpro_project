@@ -1,12 +1,12 @@
 "use strict";
 
 const items = [
-  { id: 1, name: "ロング ソード", type: "攻撃力", stats: "攻撃力 10", price: 350, sell: 245 },
-  { id: 2, name: "ブーツ", type: "ブーツ", stats: "移動速度 25", price: 300, sell: 210 },
-  { id: 3, name: "体力ポーション", type: "消費アイテム", stats: "体力を15秒間で120回復", price: 50, sell: 20 },
-  { id: 4, name: "ヌルマジック マント", type: "魔法防御", stats: "魔法防御 20", price: 400, sell: 280 },
-  { id: 5, name: "インフィニティ エッジ", type: "攻撃力", stats: "攻撃力 75，クリティカル率 25%，クリティカルダメージ 30%", price: 3500, sell: 2450 },
-  { id: 6, name: "ラバドン デスキャップ", type: "魔力", stats: "魔力 130", price: 3500, sell: 2450 },
+  { id: 1, name: "ロング ソード", type: "攻撃力", stats: "攻撃力 10", price: 350, sell: 245, desc: "攻撃力がわずかに上昇", source: "なし" },
+  { id: 2, name: "ブーツ", type: "ブーツ", stats: "移動速度 25", price: 300, sell: 210, desc: "移動速度がわずかに上昇", source: "なし" },
+  { id: 3, name: "体力ポーション", type: "消費アイテム", stats: "体力を15秒間で120回復", price: 50, sell: 20, desc: "消費して一定時間をかけて体力を回復", source: "なし" },
+  { id: 4, name: "ヌルマジック マント", type: "魔法防御", stats: "魔法防御 20", price: 400, sell: 280, desc: "魔法防御がわずかに上昇", source: "なし" },
+  { id: 5, name: "インフィニティ エッジ", type: "攻撃力", stats: "攻撃力 75，クリティカル率 25%，クリティカルダメージ 30%", price: 3500, sell: 2450, desc: "クリティカルが大きく強化", source: "B. F. ソード，ピッケル，アジリティ クローク" },
+  { id: 6, name: "ラバドン デスキャップ", type: "魔力", stats: "魔力 130", price: 3500, sell: 2450, desc: "魔力が大きく上昇", source: "ムダニ デカイ ロッド，ムダニ デカイ ロッド" },
 ];
 
 const characters = [
@@ -28,7 +28,7 @@ const players = [
 ];
 
 const fields = {
-  items: { name: "text", type: "text", stats: "text", price: "number", sell: "number" },
+  items: { name: "text", type: "text", stats: "text", price: "number", sell: "number", desc: "text", source: "text" },
   characters: { name: "text", title: "text", role: "text", hp: "number", attack: "number" },
   players: { name: "text", tier: "text", division: "text", lp: "number" },
 };
