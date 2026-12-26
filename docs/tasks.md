@@ -29,9 +29,10 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
 
 - [ ] アプリの作成（アイテム・キャラクター・プレイヤー）
   - [x] 画面のプロトタイプの作成（`my-website`，データはブラウザの変数に記録） :computer:
-  - [ ] `package.json`と`app.js`の作成（先頭に`"use strict";`） :computer:
-  - [ ] 一覧表示・詳細表示 :computer:
-  - [ ] データ追加・編集・削除（REST API） :computer:
+  - [x] `package.json`と`app.js`の作成（先頭に`"use strict";`） :computer:
+  - [x] 一覧表示・詳細表示 :computer:
+  - [x] データ追加・編集・削除（REST API） :computer:
+  - [ ] 検索・絞り込み・並び替え・ページ送り・比較表示 :computer:
   - [ ] 権利についての通知をサイトに表示 :computer:
   - [ ] 動作確認 :computer:
 
@@ -43,7 +44,7 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
   - [ ] 起動方法 :writing_hand:
   - [ ] 起動できない場合 :writing_hand:
   - [ ] 終了方法 :writing_hand:
-  - [ ] 分かっている不具合 :writing_hand:
+  - [x] 分かっている不具合 :writing_hand:
 
 - [ ] 利用者向けドキュメントの作業
   - [x] 下書きの作成（`docs/user.md`） :writing_hand:
