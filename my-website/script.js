@@ -34,7 +34,9 @@ const systems = {
     fields: [
       { key: "name", label: "名前", inList: true },
       { key: "type", label: "種類", inList: true },
+      { key: "stats", label: "性能", inList: false },
       { key: "price", label: "価格 (G)", inList: true },
+      { key: "sell", label: "売値 (G)", inList: false },
     ],
   },
   characters: {
