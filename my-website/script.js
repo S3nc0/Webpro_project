@@ -34,6 +34,15 @@ function showList(name) {
   const system = systems[name];
   add(main, "h2", system.label + "一覧");
   add(main, "p", `全 ${system.data.length} 件`);
+
+  const table = add(main, "table");
+  table.border = "1";
+  const listFields = system.fields;
+
+  const headRow = add(add(table, "thead"), "tr");
+  for (const field of listFields) {
+    add(headRow, "th", field.label);
+  }
 }
 
 function show() {
