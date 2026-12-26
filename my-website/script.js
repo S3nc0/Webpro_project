@@ -65,12 +65,24 @@ function request(method, url, body) {
   };
   if (body) params.body = JSON.stringify(body);
   return fetch(url, params)
+    .catch(() => {
+      throw new Error("サーバに接続できません");
+    })
     .then((response) => {
       return response.json().then((result) => {
         if (!response.ok) throw new Error(result.message);
         return result;
       });
     });
+}
+
+function showError(error) {
+  let p = document.querySelector("#error");
+  if (!p) {
+    p = add(main, "p");
+    p.id = "error";
+  }
+  p.textContent = "エラー：" + error.message;
 }
 
 function showList(name, rows) {
@@ -154,10 +166,12 @@ function showForm(name, row) {
     }
     if (row) {
       request("PUT", `/api/${name}/${row.id}`, values)
-        .then(() => go(`/${name}/${row.id}`));
+        .then(() => go(`/${name}/${row.id}`))
+        .catch(showError);
     } else {
       request("POST", `/api/${name}`, values)
-        .then(() => go(`/${name}`));
+        .then(() => go(`/${name}`))
+        .catch(showError);
     }
   });
 }
@@ -167,7 +181,8 @@ function showDelete(name, row) {
   add(main, "p", "一度消したデータは，元に戻せません．");
   addButton(main, "削除する", () => {
     request("DELETE", `/api/${name}/${row.id}`)
-      .then(() => go(`/${name}`));
+      .then(() => go(`/${name}`))
+      .catch(showError);
   });
   addButton(main, "キャンセル", () => go(`/${name}/${row.id}`));
 }
@@ -187,7 +202,8 @@ function show() {
   if (!Object.hasOwn(systems, name || "")) return showTop();
   if (!second) {
     request("GET", `/api/${name}`)
-      .then((rows) => showList(name, rows));
+      .then((rows) => showList(name, rows))
+      .catch(showError);
     return;
   }
   if (second === "create") return showForm(name);
@@ -199,7 +215,8 @@ function show() {
       if (second === "edit") return showForm(name, row);
       if (second === "delete") return showDelete(name, row);
       showDetail(name, row);
-    });
+    })
+    .catch(showError);
 }
 
 show();
