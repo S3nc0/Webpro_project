@@ -34,6 +34,8 @@ const systems = {
   },
 };
 
+const PAGE_SIZE = 10;
+
 const main = document.querySelector("#main");
 
 function add(parent, tagName, text = "") {
@@ -158,6 +160,13 @@ function showFilter(system, params) {
   }
 }
 
+function showPages(page, lastPage) {
+  const p = add(main, "p");
+  addButton(p, "←", () => go(makeUrl({ page: page - 1 }))).disabled = page === 1;
+  add(p, "span", ` ${page} / ${lastPage} ページ `);
+  addButton(p, "→", () => go(makeUrl({ page: page + 1 }))).disabled = page === lastPage;
+}
+
 function showList(name, rows) {
   const system = systems[name];
   const params = new URLSearchParams(location.search);
@@ -171,6 +180,10 @@ function showList(name, rows) {
     add(main, "p", "条件に合うデータがありません．");
     return;
   }
+
+  const lastPage = Math.ceil(selected.length / PAGE_SIZE);
+  const page = Math.min(Math.max(parseInt(params.get("page")) || 1, 1), lastPage);
+  const pageRows = selected.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   const table = add(main, "table");
   table.border = "1";
@@ -186,7 +199,7 @@ function showList(name, rows) {
   }
 
   const tbody = add(table, "tbody");
-  for (const row of selected) {
+  for (const row of pageRows) {
     const tr = add(tbody, "tr");
     for (const field of listFields) {
       if (field.key === "name") {
@@ -196,6 +209,7 @@ function showList(name, rows) {
       }
     }
   }
+  if (lastPage > 1) showPages(page, lastPage);
 }
 
 function showDetail(name, row) {
