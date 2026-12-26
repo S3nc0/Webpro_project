@@ -183,8 +183,8 @@ function showForm(name, row) {
       values[field.key] = field.number ? Number(value) : value;
     }
     if (row) {
-      Object.assign(row, values);
-      go(`/${name}/${row.id}`);
+      request("PUT", `/api/${name}/${row.id}`, values)
+        .then(() => go(`/${name}/${row.id}`));
     } else {
       request("POST", `/api/${name}`, values)
         .then(() => go(`/${name}`));
