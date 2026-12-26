@@ -9,26 +9,34 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
 ※絵文字はGithub拡張なので，Github上で確認すること
 
 - [ ] 必要な情報を収集
- - [ ] LOLのキャラクターデータを収集
- - [ ] LOLのアイテムデータを収集
- - [ ] 千葉工業大学の学食データーを収集
-
+  - [ ] LoLのアイテムデータを収集
+  - [ ] LoLのキャラクターデータを収集
+  - [ ] プレイヤーのデータを作成（架空のプレイヤー）
 
 - [ ] 開発者向けドキュメントの作業
   - [x] 対象とするシステムの決定 :thinking:
   - [ ] データ構造の決定 :thinking:
-  - [ ] ページ構造の検討 :thinking:
-  - [ ] ページ遷移の検討 :thinking:
-  - [ ] HTTPメソッドとリソース名の決定
-  - [ ] ページ遷移図の作成 :writing_hand:
+  - [x] ページ構造の検討 :thinking:
+  - [x] ページ遷移の検討 :thinking:
+  - [x] HTTPメソッドとリソース名の決定
+  - [x] ページ遷移図の作成 :writing_hand:
   - [ ] ページ構造の決定
   - [ ] ドキュメントの構成の検討 :thinking:
   - [ ] 概要 :writing_hand:
-  - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
+  - [x] HTTPメソッドとリソース名一覧 :writing_hand:
   - [ ] データ構造 :writing_hand:
   - [ ] リソース名ごとの機能の詳細 :writing_hand:
 
-- [ ] 管理者向けドキュメントの構成
+- [ ] アプリの作成（アイテム・キャラクター・プレイヤー）
+  - [ ] `package.json`と`app.js`の作成（先頭に`"use strict";`） :computer:
+  - [ ] 一覧表示・詳細表示 :computer:
+  - [ ] データ追加・編集・削除（REST API） :computer:
+  - [ ] 権利についての通知をサイトに表示 :computer:
+  - [ ] 動作確認 :computer:
+
+- [ ] 管理者向けドキュメントの作業
+  - [x] 下書きの作成（`docs/admin.md`） :writing_hand:
+  - [ ] 【要確認】の箇所を実際の動作に合わせて直す
   - [ ] インストールから起動までの手順確認 :computer:
   - [ ] インストール方法 :writing_hand:
   - [ ] 起動方法 :writing_hand:
@@ -37,6 +45,8 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
   - [ ] 分かっている不具合 :writing_hand:
 
 - [ ] 利用者向けドキュメントの作業
+  - [x] 下書きの作成（`docs/user.md`） :writing_hand:
+  - [ ] 【要確認】の箇所を実際の画面に合わせて直す
   - [ ] 構成の検討 :thinking:
   - [ ] スクリーンショットの保存と整理 :computer:
   - [ ] 概要 :writing_hand:
@@ -48,4 +58,8 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
   - [ ] データ削除 :writing_hand:
   - [ ] データ編集 :writing_hand:
 
+- [ ] 提出前の確認
+  - [ ] 締切と提出方法をManabaで確認
+  - [ ] レポート内にGithubのURLを記載
+  - [ ] 授業で説明していない技術の概要と採用理由を記載
 - [ ] 提出 :tada:
