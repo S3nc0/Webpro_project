@@ -131,6 +131,21 @@ function showDetail(name, row) {
   addButton(p, "一覧に戻る", () => go(`/${name}`));
 }
 
+function showForm(name) {
+  const system = systems[name];
+  add(main, "h2", `${system.label}を追加`);
+
+  const form = add(main, "form");
+  for (const field of system.fields) {
+    const label = add(add(form, "p"), "label", field.label + "：");
+    const input = add(label, "input");
+    input.type = "text";
+    input.name = field.key;
+  }
+
+  add(form, "button", "登録");
+}
+
 function showTop() {
   add(main, "p", "見たいデータを選んでください．");
   const ul = add(main, "ul");
@@ -145,6 +160,7 @@ function show() {
 
   if (!Object.hasOwn(systems, name || "")) return showTop();
   if (!second) return showList(name);
+  if (second === "create") return showForm(name);
 
   const id = Number(second);
   const row = systems[name].data.find((r) => r.id === id);
