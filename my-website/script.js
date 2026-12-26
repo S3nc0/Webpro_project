@@ -155,6 +155,18 @@ function showForm(name) {
   }
 
   add(form, "button", "登録");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const values = {};
+    for (const field of system.fields) {
+      const value = form.elements[field.key].value;
+      values[field.key] = field.number ? Number(value) : value;
+    }
+    const id = Math.max(0, ...system.data.map((r) => r.id)) + 1;
+    system.data.push({ id: id, ...values });
+    go(`/${name}`);
+  });
 }
 
 function showTop() {
