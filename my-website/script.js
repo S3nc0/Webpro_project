@@ -6,9 +6,9 @@ const systems = {
     fields: [
       { key: "name", label: "名前", inList: true },
       { key: "type", label: "種類", inList: true, options: ["攻撃力", "魔力", "体力", "物理防御", "魔法防御", "ブーツ", "消費アイテム"] },
-      { key: "stats", label: "性能", inList: false },
+      { key: "stats", label: "性能", inList: true },
       { key: "price", label: "価格 (G)", inList: true, number: true },
-      { key: "sell", label: "売値 (G)", inList: false, number: true },
+      { key: "sell", label: "売値 (G)", inList: true, number: true },
       { key: "desc", label: "説明", inList: false },
       { key: "source", label: "素材", inList: false },
     ],
@@ -19,8 +19,8 @@ const systems = {
       { key: "name", label: "名前", inList: true },
       { key: "title", label: "称号", inList: true },
       { key: "role", label: "役割", inList: true, options: ["ファイター", "タンク", "メイジ", "アサシン", "マークスマン", "サポート"] },
-      { key: "hp", label: "体力", inList: false, number: true },
-      { key: "attack", label: "攻撃力", inList: false, number: true },
+      { key: "hp", label: "体力", inList: true, number: true },
+      { key: "attack", label: "攻撃力", inList: true, number: true },
     ],
   },
   players: {
