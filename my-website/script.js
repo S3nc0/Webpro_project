@@ -95,7 +95,11 @@ function showList(name) {
   for (const row of system.data) {
     const tr = add(tbody, "tr");
     for (const field of listFields) {
-      add(tr, "td", row[field.key]);
+      if (field.key === "name") {
+        addLink(add(tr, "td"), row.name, `#/${name}/${row.id}`);
+      } else {
+        add(tr, "td", row[field.key]);
+      }
     }
   }
 }
