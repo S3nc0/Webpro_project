@@ -14,14 +14,16 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
   - [x] プレイヤーのデータを作成（架空のプレイヤー）
 
 - [ ] 開発者向けドキュメントの作業
+  - [x] 下書きの作成（`docs/developer_items.md`など3つ） :writing_hand:
+  - [ ] 自分の言葉に直し，【要確認】の箇所を確かめる
   - [x] 対象とするシステムの決定 :thinking:
-  - [ ] データ構造の決定 :thinking:
+  - [x] データ構造の決定 :thinking:
   - [x] ページ構造の検討 :thinking:
   - [x] ページ遷移の検討 :thinking:
   - [x] HTTPメソッドとリソース名の決定
   - [x] ページ遷移図の作成 :writing_hand:
-  - [ ] ページ構造の決定
-  - [ ] ドキュメントの構成の検討 :thinking:
+  - [x] ページ構造の決定
+  - [x] ドキュメントの構成の検討 :thinking:
   - [ ] 概要 :writing_hand:
   - [x] HTTPメソッドとリソース名一覧 :writing_hand:
   - [ ] データ構造 :writing_hand:
