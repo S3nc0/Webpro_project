@@ -5,7 +5,7 @@ const systems = {
     label: "アイテム",
     fields: [
       { key: "name", label: "名前", inList: true },
-      { key: "type", label: "種類", inList: true, multi: true, options: ["攻撃力", "魔力", "体力", "物理防御", "魔法防御", "ブーツ", "消費アイテム"] },
+      { key: "type", label: "種類", inList: true, filter: true, multi: true, options: ["攻撃力", "魔力", "体力", "物理防御", "魔法防御", "ブーツ", "消費アイテム"] },
       { key: "stats", label: "性能", inList: true },
       { key: "price", label: "価格 (G)", inList: true, number: true },
       { key: "sell", label: "売値 (G)", inList: true, number: true },
@@ -18,7 +18,7 @@ const systems = {
     fields: [
       { key: "name", label: "名前", inList: true },
       { key: "title", label: "称号", inList: true },
-      { key: "role", label: "役割", inList: true, multi: true, options: ["ファイター", "タンク", "メイジ", "アサシン", "マークスマン", "サポート"] },
+      { key: "role", label: "役割", inList: true, filter: true, multi: true, options: ["ファイター", "タンク", "メイジ", "アサシン", "マークスマン", "サポート"] },
       { key: "hp", label: "体力", inList: true, number: true },
       { key: "attack", label: "攻撃力", inList: true, number: true },
     ],
@@ -27,7 +27,7 @@ const systems = {
     label: "プレイヤー",
     fields: [
       { key: "name", label: "名前", inList: true },
-      { key: "tier", label: "ティア", inList: true, options: ["アイアン", "ブロンズ", "シルバー", "ゴールド", "プラチナ", "エメラルド", "ダイヤモンド", "マスター", "グランドマスター", "チャレンジャー"] },
+      { key: "tier", label: "ティア", inList: true, filter: true, options: ["アイアン", "ブロンズ", "シルバー", "ゴールド", "プラチナ", "エメラルド", "ダイヤモンド", "マスター", "グランドマスター", "チャレンジャー"] },
       { key: "division", label: "ディビジョン", inList: true, options: ["IV", "III", "II", "I", "なし"] },
       { key: "lp", label: "LP", inList: true, number: true },
     ],
@@ -104,9 +104,13 @@ function showError(error) {
 function selectRows(system, rows, params) {
   const word = (params.get("q") || "").trim().toLowerCase();
   const textFields = system.fields.filter((field) => !field.number);
-  const result = rows.filter((row) => {
+  let result = rows.filter((row) => {
     return textFields.some((field) => String(format(row[field.key])).toLowerCase().includes(word));
   });
+
+  const filter = params.get("filter");
+  const filterField = system.fields.find((field) => field.filter);
+  if (filter) result = result.filter((row) => [].concat(row[filterField.key]).includes(filter));
   return result;
 }
 
@@ -122,6 +126,16 @@ function showSearch(params) {
   });
 }
 
+function showFilter(system, params) {
+  const field = system.fields.find((field) => field.filter);
+  const p = add(main, "p", field.label + "：");
+  for (const option of ["すべて", ...field.options]) {
+    const value = option === "すべて" ? "" : option;
+    const button = addButton(p, option, () => go(makeUrl({ filter: value, page: "" })));
+    button.disabled = value === (params.get("filter") || "");
+  }
+}
+
 function showList(name, rows) {
   const system = systems[name];
   const params = new URLSearchParams(location.search);
@@ -129,6 +143,7 @@ function showList(name, rows) {
   add(main, "h2", system.label + "一覧");
   addButton(main, "追加", () => go(`/${name}/create`));
   showSearch(params);
+  showFilter(system, params);
   add(main, "p", `全 ${rows.length} 件中 ${selected.length} 件`);
   if (selected.length === 0) {
     add(main, "p", "条件に合うデータがありません．");
