@@ -103,11 +103,11 @@ function request(method, url, body) {
     });
 }
 
-function showList(name) {
+function showList(name, rows) {
   const system = systems[name];
   add(main, "h2", system.label + "一覧");
   addButton(main, "追加", () => go(`/${name}/create`));
-  add(main, "p", `全 ${system.data.length} 件`);
+  add(main, "p", `全 ${rows.length} 件`);
 
   const table = add(main, "table");
   table.border = "1";
@@ -119,7 +119,7 @@ function showList(name) {
   }
 
   const tbody = add(table, "tbody");
-  for (const row of system.data) {
+  for (const row of rows) {
     const tr = add(tbody, "tr");
     for (const field of listFields) {
       if (field.key === "name") {
@@ -217,7 +217,11 @@ function show() {
   const [, name, second, third] = location.pathname.split("/");
 
   if (!Object.hasOwn(systems, name || "")) return showTop();
-  if (!second) return showList(name);
+  if (!second) {
+    request("GET", `/api/${name}`)
+      .then((rows) => showList(name, rows));
+    return;
+  }
   if (second === "create") return showForm(name);
 
   const isAction = second === "edit" || second === "delete";
