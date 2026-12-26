@@ -165,6 +165,18 @@ function showFilter(system, params) {
   }
 }
 
+function addSelect(tr, row) {
+  const input = add(add(tr, "td"), "input");
+  input.type = "checkbox";
+  input.ariaLabel = row.name + "を選択";
+  input.checked = readIds().includes(row.id);
+  input.addEventListener("change", () => {
+    const ids = readIds().filter((id) => id !== row.id);
+    if (input.checked) ids.push(row.id);
+    history.replaceState(null, "", makeUrl({ ids: ids.join(",") }));
+  });
+}
+
 function showPages(page, lastPage) {
   const p = add(main, "p");
   addButton(p, "←", () => go(makeUrl({ page: page - 1 }))).disabled = page === 1;
@@ -195,6 +207,7 @@ function showList(name, rows) {
   const listFields = system.fields.filter((field) => field.inList);
 
   const headRow = add(add(table, "thead"), "tr");
+  add(headRow, "th", "選択");
   for (const field of listFields) {
     const isSorted = params.get("sort") === field.key;
     const isDesc = params.get("order") === "desc";
@@ -206,6 +219,7 @@ function showList(name, rows) {
   const tbody = add(table, "tbody");
   for (const row of pageRows) {
     const tr = add(tbody, "tr");
+    addSelect(tr, row);
     for (const field of listFields) {
       if (field.key === "name") {
         addLink(add(tr, "td"), row.name, `/${name}/${row.id}`);
