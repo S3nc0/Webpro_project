@@ -132,9 +132,9 @@ function showDetail(name, row) {
   addButton(p, "一覧に戻る", () => go(`/${name}`));
 }
 
-function showForm(name) {
+function showForm(name, row) {
   const system = systems[name];
-  add(main, "h2", `${system.label}を追加`);
+  add(main, "h2", row ? `${row.name}を編集` : `${system.label}を追加`);
 
   const form = add(main, "form");
   for (const field of system.fields) {
@@ -152,9 +152,10 @@ function showForm(name) {
       if (field.number) input.min = "0";
     }
     input.name = field.key;
+    if (row) input.value = row[field.key];
   }
 
-  add(form, "button", "登録");
+  add(form, "button", row ? "更新" : "登録");
   addButton(form, "キャンセル", () => go(`/${name}`));
 
   form.addEventListener("submit", (event) => {
@@ -180,16 +181,18 @@ function showTop() {
 
 function show() {
   main.textContent = "";
-  const [, name, second] = location.hash.split("/");
+  const [, name, second, third] = location.hash.split("/");
 
   if (!Object.hasOwn(systems, name || "")) return showTop();
   if (!second) return showList(name);
   if (second === "create") return showForm(name);
 
-  const id = Number(second);
+  const isAction = second === "edit" || second === "delete";
+  const id = Number(isAction ? third : second);
   const row = systems[name].data.find((r) => r.id === id);
   if (!row) return go(`/${name}`);
 
+  if (second === "edit") return showForm(name, row);
   showDetail(name, row);
 }
 
