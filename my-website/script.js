@@ -9,6 +9,18 @@ const items = [
   { id: 6, name: "ラバドン デスキャップ", type: "魔力", stats: "魔力 130", price: 3500, sell: 2450 },
 ];
 
+const systems = {
+  items: {
+    label: "アイテム",
+    data: items,
+    fields: [
+      { key: "name", label: "名前" },
+      { key: "type", label: "種類" },
+      { key: "price", label: "価格 (G)" },
+    ],
+  },
+};
+
 const main = document.querySelector("#main");
 
 function add(parent, tagName, text = "") {
