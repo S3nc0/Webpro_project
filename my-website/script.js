@@ -92,7 +92,11 @@ function showList(name) {
 
 function show() {
   main.textContent = "";
-  showList("items");
+  const [, name, second] = location.hash.split("/");
+
+  if (!Object.hasOwn(systems, name || "")) return;
+  showList(name);
 }
 
+window.addEventListener("hashchange", show);
 show();
