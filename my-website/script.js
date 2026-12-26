@@ -130,6 +130,7 @@ function showDetail(name, row) {
 
   const p = add(main, "p");
   addButton(p, "一覧に戻る", () => go(`/${name}`));
+  addButton(p, "編集", () => go(`/${name}/edit/${row.id}`));
 }
 
 function showForm(name, row) {
