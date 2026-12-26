@@ -76,6 +76,14 @@ app.get("/", (req, res) => {
   sendPage(res);
 });
 
+app.get("/:name", (req, res) => {
+  sendPage(res);
+});
+
+app.get("/:name/create", (req, res) => {
+  sendPage(res);
+});
+
 app.use((req, res) => {
   res.status(404).send("ページが見つかりません");
 });
