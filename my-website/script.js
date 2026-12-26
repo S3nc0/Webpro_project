@@ -186,9 +186,8 @@ function showForm(name, row) {
       Object.assign(row, values);
       go(`/${name}/${row.id}`);
     } else {
-      const id = Math.max(0, ...system.data.map((r) => r.id)) + 1;
-      system.data.push({ id: id, ...values });
-      go(`/${name}`);
+      request("POST", `/api/${name}`, values)
+        .then(() => go(`/${name}`));
     }
   });
 }
