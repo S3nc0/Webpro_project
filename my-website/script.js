@@ -101,6 +101,15 @@ function showError(error) {
   p.textContent = "エラー：" + error.message;
 }
 
+function compareText(a, b) {
+  return String(format(a)).localeCompare(String(format(b)), "ja");
+}
+
+function compareRows(field, a, b) {
+  if (field.number) return a[field.key] - b[field.key];
+  return compareText(a[field.key], b[field.key]);
+}
+
 function selectRows(system, rows, params) {
   const word = (params.get("q") || "").trim().toLowerCase();
   const textFields = system.fields.filter((field) => !field.number);
@@ -111,6 +120,12 @@ function selectRows(system, rows, params) {
   const filter = params.get("filter");
   const filterField = system.fields.find((field) => field.filter);
   if (filter) result = result.filter((row) => [].concat(row[filterField.key]).includes(filter));
+
+  const sortField = system.fields.find((field) => field.key === params.get("sort"));
+  if (sortField) {
+    const direction = params.get("order") === "desc" ? -1 : 1;
+    result.sort((a, b) => compareRows(sortField, a, b) * direction);
+  }
   return result;
 }
 
@@ -156,7 +171,11 @@ function showList(name, rows) {
 
   const headRow = add(add(table, "thead"), "tr");
   for (const field of listFields) {
-    add(headRow, "th", field.label);
+    const isSorted = params.get("sort") === field.key;
+    const isDesc = params.get("order") === "desc";
+    const mark = isSorted ? (isDesc ? " ▼" : " ▲") : "";
+    const order = isSorted && !isDesc ? "desc" : "";
+    addButton(add(headRow, "th"), field.label + mark, () => go(makeUrl({ sort: field.key, order: order, page: "" })));
   }
 
   const tbody = add(table, "tbody");
