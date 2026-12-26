@@ -106,6 +106,7 @@ function showError(error) {
     p.id = "error";
   }
   p.textContent = "エラー：" + error.message;
+  p.scrollIntoView();
 }
 
 function compareText(a, b) {
