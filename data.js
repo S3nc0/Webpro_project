@@ -30,6 +30,16 @@ const characters = [
   { id: 4, name: "ゼド", title: "影の頭領", role: ["アサシン"], hp: 654, attack: 63 },
   { id: 5, name: "レオナ", title: "暁光の戦士", role: ["タンク", "サポート"], hp: 646, attack: 60 },
   { id: 6, name: "ソラカ", title: "星の子", role: ["サポート", "メイジ"], hp: 605, attack: 50 },
+  { id: 7, name: "ヤスオ", title: "赦されざる者", role: ["ファイター", "アサシン"], hp: 590, attack: 60 },
+  { id: 8, name: "ラックス", title: "光の才女", role: ["メイジ", "サポート"], hp: 580, attack: 54 },
+  { id: 9, name: "アッシュ", title: "氷の射手", role: ["マークスマン", "サポート"], hp: 610, attack: 59 },
+  { id: 10, name: "スレッシュ", title: "縛鎖の看守", role: ["サポート", "タンク"], hp: 620, attack: 54 },
+  { id: 11, name: "マルファイト", title: "モノリスの欠片", role: ["タンク", "メイジ"], hp: 665, attack: 62 },
+  { id: 12, name: "カタリナ", title: "凶兆の刃", role: ["アサシン", "メイジ"], hp: 672, attack: 58 },
+  { id: 13, name: "ダリウス", title: "ノクサスの戦斧", role: ["ファイター", "タンク"], hp: 652, attack: 64 },
+  { id: 14, name: "エズリアル", title: "光の冒険心", role: ["マークスマン", "メイジ"], hp: 600, attack: 60 },
+  { id: 15, name: "アカリ", title: "主なき暗殺者", role: ["アサシン"], hp: 600, attack: 62 },
+  { id: 16, name: "ブラウム", title: "フレヨルドの漢気", role: ["タンク", "サポート"], hp: 610, attack: 55 },
 ];
 
 const players = [
