@@ -63,7 +63,7 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
 
 - [ ] 提出前の確認
   - [ ] 締切と提出方法をManabaで確認
-  - [ ] レポートの考察を書く（`docs/report.md`） :writing_hand:
+  - [x] レポートの考察を書く（`docs/report.md`） :writing_hand:
   - [x] レポート内にGithubのURLを記載
   - [x] 授業で説明していない技術の概要と採用理由を記載
 - [ ] 提出 :tada:
